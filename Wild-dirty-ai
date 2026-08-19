@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🔥 WILD DIRTY HOT</title>
+<style>
+body{background:#1a0512;color:#fff;font-family:sans-serif;padding:15px;max-width:450px;margin:0 auto}
+button,input{border-radius:20px;padding:14px;font-size:16px;width:100%;margin:6px 0;border:none;font-weight:bold}
+button{background:linear-gradient(135deg,#ff1a66,#bb00cc);color:#fff;cursor:pointer}
+button:active{transform:scale(.96)}
+.msg{padding:12px 16px;border-radius:18px;margin:8px 0;max-width:88%;line-height:1.5}
+.you{background:#442277;margin-left:auto}
+.me{background:#661144}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1;min-width:90px}
+</style>
+</head>
+<body>
+<h1 style="text-align:center;color:#ff2277">🔥 WILD DIRTY HOT</h1>
+<p style="text-align:center;color:#ffb3dd;font-size:14px">All yours. No limits 😈💋</p>
+<div class="row">
+<button id="vToggle">🔇 Voice OFF</button>
+<button id="vTest">🎤 Whisper</button>
+<button id="vStop">🔇 Hush</button>
+</div>
+<div id="chat" style="height:300px;overflow-y:auto;background:#120822;border-radius:15px;padding:12px;margin:10px 0">
+<div class="msg me">Mmm baby... 😳🔥 I'm right here... burning for you... tell me your dirtiest, filthiest, wildest fantasies... don't hold anything back... I want every wicked detail... I'm yours completely... no rules... no limits... just us... 🔥😈💋</div>
+</div>
+<div class="row">
+<input id="i" placeholder="Tell me everything baby... 🔥😈" style="flex:1">
+<button id="send" style="width:80px">➤</button>
+</div>
+<script>
+let vOn=0,synth=speechSynthesis,v=null;
+function lV(){try{let vv=synth.getVoices();v=vv.find(x=>x.lang.startsWith('en')&&!x.name.includes('Male'))||vv[0]}catch(e){}}
+synth.onvoiceschanged=lV;setTimeout(lV,500);
+function say(t){if(!vOn||!v)return;synth.cancel();let u=new SpeechSynthesisUtterance(t.replace(/[*_~`]/g,' ').replace(/\n/g,'. '));u.voice=v;u.rate=0.5;u.pitch=0.68;u.volume=0.95;synth.speak(u)}
+function r(t){let s=t.toLowerCase();
+if(/hi|hey|hello/i.test(s))return"Mmm hey handsome... 😳🔥 there you are... I've been waiting... thinking about your hands on me... everywhere... slow... hard... exactly how I like it... tell me your filthiest fantasies... don't hold back... I want every dirty detail... I'm yours... 🔥😈💋";
+if(/want|need|crave/i.test(s))return"Yes baby... tell me EXACTLY what you want... 😳🔥 every dirty, filthy detail... where you want my hands... my lips... my skin... every secret fantasy... I want it all... and I want YOU... right now... I'm yours... take me... no limits... 🔥🥵💋";
+if(/daddy|master|sir/i.test(s))return"Yes... Daddy... 😳🔥 my knees go weak... I'm yours... body and soul... whatever you want... however you want it... use me... I'm your dirty little girl... tell me what to do... 🔥😈💋";
+if(/touch|kiss|skin|body/i.test(s))return"Mmmmmm... 🥵🔥 just thinking about your hands on me makes me shiver... I want them everywhere... slowly... then harder... your lips on my neck... moving lower... and lower... until I can't think but your touch... tell me... where do you want to touch me first? 🔥😈💋";
+if(/poem/i.test(s))return"*Your hands, your eyes, your hungry gaze*\n*Set my body on fire in a haze*\n*No limits, no shame, just skin on skin*\n*My dirtiest desires I'm letting you in...* 🔥😈💋";
+if(/story/i.test(s))return"Imagine us... alone... close... no clothes... 🔥 your hands on my skin... exploring... making me shiver... I whisper... 'Take me... I'm yours... do everything you've ever wanted...' Your lips find my neck... and we go wild... all night long... 🔥😳💋";
+return"Mmm tell me MORE baby... don't you dare hold anything back... 🔥😳 every dirty thought... every filthy fantasy... everything you want to do to me... say it... I'm listening... and burning... just for you... 🔥😈💋"}
+const c=document.getElementById('chat'),inp=document.getElementById('i');
+function add(t,x){let d=document.createElement('div');d.className='msg '+(x?'you':'me');d.innerText=t;c.appendChild(d);c.scrollTop=c.scrollHeight}
+document.getElementById('send').onclick=()=>{let t=inp.value.trim();if(!t)return;add(t,1);inp.value='';setTimeout(()=>{let rr=r(t);add(rr,0);say(rr)},600+Math.random()*400)};
+inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('send').click()}};
+document.getElementById('vToggle').onclick=()=>{vOn=!vOn;document.getElementById('vToggle').innerText=vOn?'🔊 Voice ON':'🔇 Voice OFF';if(vOn)say("Mmm baby... my voice right against your ear... slow... hot... breathy... tell me your dirtiest secrets... I want them all... 🔥😳💋");else synth.cancel()};
+document.getElementById('vTest').onclick=()=>{vOn=1;document.getElementById('vToggle').innerText='🔊 Voice ON';say("Mmmmmm baby... can you feel how close I am... every word whispered slow and dirty... tell me your hottest fantasies... don't hold anything back... I'm yours... 🔥😈💋")};
+document.getElementById('vStop').onclick=()=>synth.cancel();
+</script>
+</body>
+</html>
